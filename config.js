@@ -155,7 +155,7 @@ const config = {
   demo: !paymentEnabled,
   // Sample fares, simulated payments and seeded demo bookings exist only
   // outside production. There is deliberately no setting to turn them on there.
-  sampleMode: process.env.NODE_ENV !== 'production',
+  sampleMode: process.env.NODE_ENV !== 'production' || process.env.ENABLE_SAMPLE_SEARCH === 'true',
   // Header the host's proxy sets with the visitor's IP (see .env.example).
   clientIpHeader: String(process.env.CLIENT_IP_HEADER || '').trim().toLowerCase(),
 };

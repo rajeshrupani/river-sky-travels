@@ -35,7 +35,7 @@ function adminLayout({ title, body, active = 'dashboard', actions = '' }) {
     <div class="admin-side-foot">
       <a href="/" target="_blank">${icon('arrowUpRight')} View website</a>
       <form method="post" action="/admin/logout"><button type="submit">Sign out</button></form>
-      <p>Preview mode ${config.demo ? 'on' : 'off'} · ${config.payments.enabled ? `${config.payments.label} live` : 'no gateway'}</p>
+      <p>Sample data ${config.sampleMode ? 'on' : 'off'} · ${config.payments.enabled ? `${config.payments.label} live` : 'no gateway'}</p>
     </div>
   </aside>
   <main class="admin-main">
@@ -203,7 +203,7 @@ function adminBookingPage({ booking, payments, events }) {
       <div class="amount-due amount-due--small"><span>Balance due</span><strong>${money(booking.balance)}</strong></div>
       ${booking.balance > 0 ? `<form method="post" action="/admin/booking/${booking.id}/mark-paid" class="admin-stack"><label class="field"><span>Method</span><select name="method"><option value="bank">Bank transfer</option><option value="upi">UPI</option><option value="cash">Cash</option><option value="razorpay">Gateway (manual)</option></select></label><label class="field"><span>Reference</span><input type="text" name="reference" placeholder="UTR / receipt no."></label><button class="btn btn--primary btn--small" type="submit">${icon('check')} Mark balance received</button></form>` : `<p class="muted">Paid in full.</p>`}
       <hr>
-      <form method="post" action="/admin/booking/${booking.id}/link" class="admin-stack"><button class="btn btn--outline btn--small" type="submit">${icon('card')} Generate payment link</button><p class="fine">${config.payments.enabled ? `Creates a ${config.payments.label} checkout link and logs it.` : 'Creates a preview checkout link and logs it.'} Share on WhatsApp or email.</p></form>
+      <form method="post" action="/admin/booking/${booking.id}/link" class="admin-stack"><button class="btn btn--outline btn--small" type="submit">${icon('card')} Generate payment link</button><p class="fine">${config.payments.enabled ? `Creates a ${config.payments.label} checkout link and logs it.` : 'Online payments are off; this logs a link to the booking page.'} Share on WhatsApp or email.</p></form>
       <form method="post" action="/admin/booking/${booking.id}/status" class="admin-stack"><label class="field"><span>Update status</span><select name="status"><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option><option value="pending_payment">Pending payment</option></select></label><button class="btn btn--outline btn--small" type="submit">Save status</button></form>
     </div>
 
@@ -251,7 +251,7 @@ function adminInquiriesPage({ inquiries }) {
   const body = `<section class="admin-panel">
     <div class="admin-panel-head"><h2>Website &amp; WhatsApp enquiries</h2><span>${inquiries.length} recent</span></div>
     <table class="admin-table admin-table--full"><thead><tr><th>When</th><th>Name</th><th>Contact</th><th>Looking for</th><th>Dates</th><th>Source</th><th></th></tr></thead>
-    <tbody>${inquiries.map((i) => `<tr><td>${fmtDateTime(i.created_at)}</td><td><strong>${esc(i.name)}</strong></td><td>${esc(i.phone)}<small>${esc(i.email || '')}</small></td><td>${esc(i.service)}<small>${esc(i.destination || '')}</small></td><td>${esc(i.travel_dates || '—')}</td><td>${esc(i.source)}${statusPill(i.status)}</td><td><a class="table-link" href="https://wa.me/${esc(String(i.phone).replace(/\D/g, ''))}" target="_blank">WhatsApp</a></td></tr>`).join('') || '<tr><td colspan="7" class="muted">No enquiries yet.</td></tr>'}</tbody></table>
+    <tbody>${inquiries.map((i) => `<tr><td>${fmtDateTime(i.created_at)}</td><td><strong>${esc(i.name)}</strong></td><td>${esc(i.phone)}<small>${esc(i.email || '')}</small></td><td>${esc(i.service)}<small>${esc(i.destination || '')}</small>${i.message ? `<small>${esc(i.message)}</small>` : ''}${i.budget ? `<small>Budget: ${esc(i.budget)}</small>` : ''}</td><td>${esc(i.travel_dates || '—')}</td><td>${esc(i.source)}${statusPill(i.status)}</td><td><a class="table-link" href="https://wa.me/${esc(String(i.phone).replace(/\D/g, ''))}" target="_blank">WhatsApp</a></td></tr>`).join('') || '<tr><td colspan="7" class="muted">No enquiries yet.</td></tr>'}</tbody></table>
   </section>`;
   return adminLayout({ title: 'Enquiries', body, active: 'inquiries' });
 }

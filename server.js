@@ -117,6 +117,16 @@ function isAdmin(req) {
   return safeEqual(hmac(config.admin.sessionSecret, expires), signature);
 }
 
+// Behind a proxy every visitor shares the proxy's socket address. Use the header
+// the host is known to set; for a comma-separated list take the last entry, which
+// the nearest proxy added, because earlier entries can be forged by the visitor.
+function clientIp(req) {
+  const socketIp = req.socket.remoteAddress || 'unknown';
+  if (!config.clientIpHeader) return socketIp;
+  const value = String(req.headers[config.clientIpHeader] || '').split(',').pop().trim();
+  return value || socketIp;
+}
+
 const loginAttempts = new Map();
 function rateLimited(ip) {
   const entry = loginAttempts.get(ip);
@@ -174,6 +184,47 @@ function flightSearchFromQuery(params) {
     cabin: CABINS[params.get('cabin')] ? params.get('cabin') : 'economy',
     month: params.get('month') || '',
   };
+}
+
+// Without a connected supplier, flight and hotel searches become enquiries.
+function flightEnquiry(query) {
+  const { AIRPORT_BY_CODE } = require('./lib/catalog');
+  const hasRoute = query.get('from') || query.get('to');
+  const search = flightSearchFromQuery(query);
+  const place = (code) => (AIRPORT_BY_CODE[code] ? `${AIRPORT_BY_CODE[code].city} (${code})` : code);
+  const details = [];
+  if (search.returnDate) details.push(`Return: ${search.returnDate}`);
+  if (query.get('cabin')) details.push(`Cabin: ${search.cabin}`);
+  if (search.children || search.infants) details.push(`${search.adults} adults, ${search.children} children, ${search.infants} infants`);
+  return assistedPage({
+    enquiry: 'flight',
+    prefill: {
+      service: 'Flight',
+      route: hasRoute ? `${place(search.from)} → ${place(search.to)}` : '',
+      travel_date: validDate(query.get('date'), ''),
+      pax: search.adults + search.children + search.infants,
+      message: details.join(' · '),
+    },
+  });
+}
+
+function hotelEnquiry(query) {
+  const { DEST_BY_CODE } = require('./lib/catalog');
+  const code = String(query.get('dest') || '').toUpperCase();
+  const details = [];
+  const checkOut = validDate(query.get('checkOut'), '');
+  if (checkOut) details.push(`Check-out: ${checkOut}`);
+  if (query.get('rooms')) details.push(`Rooms: ${intParam(query.get('rooms'), 1, 1, 5)}`);
+  return assistedPage({
+    enquiry: 'hotel',
+    prefill: {
+      service: 'Hotel',
+      route: DEST_BY_CODE[code]?.name || DEST_BY_CODE[code]?.city || code,
+      travel_date: validDate(query.get('checkIn'), ''),
+      pax: intParam(query.get('guests'), 2, 1, 12),
+      message: details.join(' · '),
+    },
+  });
 }
 
 function enquiryPage(title, message, href = '/', label = 'Back to home') {
@@ -432,6 +483,7 @@ async function handle(req, res) {
     if (pathname === '/') return html(res, homePage());
 
     if (pathname === '/flights') {
+      if (!config.sampleMode) return html(res, flightEnquiry(query));
       const search = flightSearchFromQuery(query);
       const result = searchFlights({ ...search, pax: search.adults + search.children + search.infants });
       const filters = {
@@ -447,6 +499,7 @@ async function handle(req, res) {
     }
 
     if (pathname === '/hotels') {
+      if (!config.sampleMode) return html(res, hotelEnquiry(query));
       const search = {
         dest: String(query.get('dest') || 'DXB').toUpperCase(),
         checkIn: validDate(query.get('checkIn'), addDaysISO(new Date(), 14)),
@@ -535,11 +588,13 @@ async function handle(req, res) {
     if (pathname === '/manage') {
       const ref = safeRef(query.get('ref'));
       const contact = String(query.get('contact') || '').trim().toLowerCase();
+      const contactDigits = contact.replace(/\D/g, '');
       if (!ref || !contact) return html(res, managePage({ query: { ref, contact: query.get('contact') || '' } }));
       const booking = db.getBooking(ref);
       const matches = booking && (
         booking.email.toLowerCase() === contact
-        || booking.phone.replace(/\D/g, '').endsWith(contact.replace(/\D/g, ''))
+        || (!contact.includes('@') && contactDigits.length >= 10
+          && booking.phone.replace(/\D/g, '').slice(-10) === contactDigits.slice(-10))
       );
       return html(res, managePage({
         query: { ref, contact: query.get('contact') || '' },
@@ -704,6 +759,9 @@ async function handle(req, res) {
 
   if (pathname === '/select') {
     const type = form.type;
+    if (!config.sampleMode && (type === 'flight' || type === 'hotel')) {
+      return redirect(res, type === 'flight' ? '/flights' : '/hotels');
+    }
     if (type === 'flight') {
       const search = {
         from: String(form.from || '').toUpperCase(),
@@ -769,6 +827,7 @@ async function handle(req, res) {
     if (!quote || quote.expired) {
       return html(res, enquiryPage('This fare hold has expired', 'Search again to see current prices.', '/flights', 'Search flights'), 410);
     }
+    if (!config.sampleMode && quote.type !== 'holiday') return redirect(res, quote.type === 'flight' ? '/flights' : '/hotels');
     try {
       const input = bookingFromQuote(quote, form);
       const booking = db.createBooking({ ...input, quote_id: quote.id });
@@ -780,7 +839,7 @@ async function handle(req, res) {
   }
 
   if (pathname === '/pay/demo') {
-    if (config.payments.enabled) return send(res, 403, 'Demo payments are disabled');
+    if (config.payments.enabled || !config.sampleMode) return send(res, 403, 'Demo payments are disabled');
     const booking = db.getBooking(safeRef(form.ref));
     if (!booking) return send(res, 404, 'Booking not found');
     if (booking.balance < 1) return redirect(res, `/ticket?ref=${booking.id}`);
@@ -864,14 +923,14 @@ async function handle(req, res) {
       travel_dates: String(form.travel_date || '').trim(),
       service: `${String(form.service || 'Flight').trim()} · assisted`,
       budget: String(form.budget || '').trim(),
-      message: `MakeMyTrip/consolidator request. ${String(form.message || '').trim()}`.trim(),
-      source: 'assisted-mmt',
+      message: `${form.pax ? `${intParam(form.pax, 1, 1, 20)} traveller(s). ` : ''}${String(form.message || '').trim()}`.trim(),
+      source: 'assisted',
     });
     return html(res, assistedPage({ prefill: form, sent: true }));
   }
 
   if (pathname === '/admin/login') {
-    const ip = req.socket.remoteAddress || 'unknown';
+    const ip = clientIp(req);
     if (rateLimited(ip)) return html(res, adminLoginPage({ error: 'Too many attempts. Try again in 15 minutes.' }), 429);
     recordAttempt(ip);
     const password = String(form.password || '');
@@ -1026,7 +1085,7 @@ const server = http.createServer((req, res) => {
 
 server.listen(config.port, () => {
   console.log(`River & Sky Travels running at ${config.siteUrl}`);
-  console.log(`Mode: ${config.demo ? 'PREVIEW (sample inventory, demo payments)' : 'LIVE'}`);
+  console.log(`Mode: ${!config.demo ? 'LIVE' : config.sampleMode ? 'PREVIEW (sample inventory, demo payments)' : 'PRODUCTION (online payments off)'}`);
   console.log(`Admin: ${config.siteUrl}/admin`);
   if (config.production && config.admin.password === 'change-me-now') {
     console.warn('[river-sky] WARNING: ADMIN_PASSWORD is still the default. Set it before going live.');

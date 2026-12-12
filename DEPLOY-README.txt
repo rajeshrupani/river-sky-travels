@@ -51,10 +51,8 @@ START
   - cPanel: Setup Node.js App -> Application root = this folder,
     Application startup file = server.js, Node 24, add env vars,
     run "npm install" (no dependencies) then restart.
-  - Render: render.yaml is included. New > Blueprint, choose the Starter
-    plan + a 1 GB disk, set the env vars, deploy. Full steps in RENDER-DEPLOY.md.
-  - Railway/Fly/VPS: Start command "node server.js"; mount a persistent
-    volume at /app/data so SQLite survives deploys.
+  - Render/Railway: Start command "node server.js"; add a persistent
+    disk/volume mounted at /app/data so SQLite survives deploys.
   - VPS: run with systemd or pm2; put Nginx/Caddy in front for HTTPS.
   - Docker: docker build -t river-sky . ; docker run with -v data:/app/data.
 
@@ -71,6 +69,13 @@ FIRST RUN
   3. Change ADMIN_PASSWORD and SESSION_SECRET before announcing the site.
   4. Run a small live/test payment and verify the booking in Admin.
   5. Confirm the gateway webhook returns 200.
+
+PRODUCTION BEHAVIOUR (fixed build, 11 Dec 2026)
+  With NODE_ENV=production:
+  - Simulated payments are refused; without gateway keys, online payment is off.
+  - Flight and hotel searches open an enquiry form. Holidays stay bookable.
+  - No demo bookings are created. PNRs are never generated.
+  Set CLIENT_IP_HEADER (see .env.example) so one visitor cannot lock admin for all.
 
 IMPORTANT
   - The app uses SQLite at ./data/river-sky.db. Back it up; do not run it on

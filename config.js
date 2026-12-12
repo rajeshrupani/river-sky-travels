@@ -153,6 +153,11 @@ const config = {
     subBrokerRate: num(process.env.SUBBROKER_COMMISSION_RATE, 3),
   },
   demo: !paymentEnabled,
+  // Sample fares, simulated payments and seeded demo bookings exist only
+  // outside production. There is deliberately no setting to turn them on there.
+  sampleMode: process.env.NODE_ENV !== 'production',
+  // Header the host's proxy sets with the visitor's IP (see .env.example).
+  clientIpHeader: String(process.env.CLIENT_IP_HEADER || '').trim().toLowerCase(),
 };
 
 config.bank.configured = Boolean(

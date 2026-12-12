@@ -205,7 +205,8 @@ function payPage({ booking, error = '', notice = '' }) {
 
   const heldUntil = new Date(new Date(booking.created_at).getTime() + 40 * 60000);
   const provider = config.payments.provider;
-  const isDemo = !config.payments.enabled;
+  const isDemo = !config.payments.enabled && config.sampleMode;
+  const canPayOnline = config.payments.enabled || isDemo;
   const gatewayLabel = config.payments.label;
 
   const body = `
@@ -235,7 +236,13 @@ function payPage({ booking, error = '', notice = '' }) {
 
         ${awaiting ? `<div class="alert alert--warn">${icon('clock')} We’re verifying your payment reference. This usually takes under 30 minutes during desk hours. You’ll get a confirmation on WhatsApp.</div>` : ''}
 
-        ${!isPaid ? `<div class="panel payment-panel">
+        ${!isPaid && !canPayOnline ? `<div class="panel payment-panel">
+          <div class="panel-head"><h2>Booking request saved</h2><p>Online payment is not open yet. The desk will contact you to confirm availability and share payment details.</p></div>
+          <div class="amount-due"><span>Booking total</span><strong>${money(balance)}</strong></div>
+          <a class="btn btn--whatsapp" href="${whatsappUrl(`Hi, please confirm booking ${booking.id}.`)}" target="_blank" rel="noopener">${icon('whatsapp')} WhatsApp the desk</a>
+        </div>` : ''}
+
+        ${!isPaid && canPayOnline ? `<div class="panel payment-panel">
           <div class="panel-head"><h2>Pay securely</h2><p>Cards, UPI and netbanking are processed by ${config.payments.enabled ? gatewayLabel : 'our payment partner (preview mode)'}. We never store card details.</p></div>
           <div class="amount-due"><span>Amount due</span><strong>${money(balance)}</strong></div>
           <button class="btn btn--primary btn--large btn--wide" type="button" data-pay-start>${icon('lock')} Pay ${money(balance)} online</button>
@@ -479,18 +486,21 @@ function managePage({ query = {}, results = [], error = '', searched = false }) 
   return layout({ title: 'Manage booking', description: 'Look up your River & Sky Travels booking, pay a balance or download your ticket.', body, active: '', bodyClass: 'page-manage' });
 }
 
-function assistedPage({ prefill = {}, sent = false }) {
+function assistedPage({ prefill = {}, sent = false, enquiry = '' }) {
+  const intro = enquiry
+    ? { eyebrow: enquiry === 'flight' ? 'Flight enquiry' : 'Hotel enquiry', title: enquiry === 'flight' ? 'Tell us the route. <em>We’ll find the fare.</em>' : 'Tell us the dates. <em>We’ll find the stay.</em>', copy: 'Send your trip details. Our desk checks live availability and replies with a confirmed price. Nothing is booked or charged until you agree.' }
+    : { eyebrow: 'MakeMyTrip &amp; consolidator desk', title: 'Let the desk <em>book it for you.</em>', copy: 'Found a fare on MakeMyTrip, an airline site or a consolidator? Send us the details. We verify it, book it through our partner desk and send you a secure payment link — with one invoice from River &amp; Sky.' };
   const body = `
   <section class="page-head">
     <div class="shell">
       ${breadcrumbs([{ href: '/', label: 'Home' }, { label: 'Assisted booking' }])}
       <div class="assisted-layout">
         <div>
-          <p class="eyebrow"><span></span>MakeMyTrip &amp; consolidator desk</p>
-          <h1>Let the desk <em>book it for you.</em></h1>
-          <p class="section-copy">Found a fare on MakeMyTrip, an airline site or a consolidator? Send us the details. We verify it, book it through our partner desk and send you a secure payment link — with one invoice from River &amp; Sky.</p>
+          <p class="eyebrow"><span></span>${intro.eyebrow}</p>
+          <h1>${intro.title}</h1>
+          <p class="section-copy">${intro.copy}</p>
           <ul class="highlight-list assisted-list">
-            <li>${icon('check')} MakeMyTrip, airline and consolidator fares</li>
+            ${enquiry ? '' : `<li>${icon('check')} MakeMyTrip, airline and consolidator fares</li>`}
             <li>${icon('check')} Human verification before any charge</li>
             <li>${icon('check')} Payment link, UPI or bank transfer</li>
             <li>${icon('check')} Ticket + GST invoice from one desk</li>
@@ -511,7 +521,7 @@ function assistedPage({ prefill = {}, sent = false }) {
               <label class="field span6"><span>Mobile</span><input type="tel" name="phone" required></label>
               <label class="field span6"><span>Email</span><input type="email" name="email" required></label>
             </div>
-            <label class="field"><span>Anything else?</span><textarea name="message" rows="2" placeholder="Flight numbers, hotel name, link to the fare..."></textarea></label>
+            <label class="field"><span>Anything else?</span><textarea name="message" rows="2" placeholder="Flight numbers, hotel name, link to the fare...">${esc(prefill.message || '')}</textarea></label>
             <button class="btn btn--primary btn--wide" type="submit">Request this booking ${icon('arrow')}</button>
             <p class="pay-fine">No payment now. We confirm availability and price first — you pay only after we send the verified amount.</p>
           </form>`}
@@ -519,7 +529,7 @@ function assistedPage({ prefill = {}, sent = false }) {
       </div>
     </div>
   </section>`;
-  return layout({ title: 'Assisted booking', description: 'Request a MakeMyTrip or consolidator fare through the River & Sky desk.', body, active: 'flights', bodyClass: 'page-assisted' });
+  return layout({ title: enquiry === 'flight' ? 'Flight enquiry' : enquiry === 'hotel' ? 'Hotel enquiry' : 'Assisted booking', description: enquiry ? 'Send your trip details and the River & Sky desk will confirm availability and price.' : 'Request a MakeMyTrip or consolidator fare through the River & Sky desk.', body, active: enquiry === 'hotel' ? 'hotels' : 'flights', bodyClass: 'page-assisted' });
 }
 
 module.exports = { bookingPage, payPage, ticketPage, invoicePage, managePage, assistedPage, steps };

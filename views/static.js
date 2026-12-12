@@ -153,7 +153,7 @@ function destinationsPage() {
         <h2>${esc(dest.title)}</h2>
         <p class="dest-tagline">${esc(dest.tagline)}</p>
         <p>${esc(dest.blurb)}</p>
-        <dl class="dest-facts"><div><dt>Best time</dt><dd>${esc(dest.bestTime)}</dd></div><div><dt>Visa</dt><dd>${esc(dest.visa)}</dd></div><div><dt>Flights from</dt><dd>${esc(dest.flightFrom)}</dd></div><div><dt>Currency</dt><dd>${esc(dest.currency)}</dd></div></dl>
+        <dl class="dest-facts"><div><dt>Best time</dt><dd>${esc(dest.bestTime)}</dd></div><div><dt>Visa</dt><dd>${esc(dest.visa)}</dd></div>${config.sampleMode ? `<div><dt>Flights from</dt><dd>${esc(dest.flightFrom)}</dd></div>` : ''}<div><dt>Currency</dt><dd>${esc(dest.currency)}</dd></div></dl>
         <div class="dest-actions"><a class="btn btn--primary btn--small" href="/flights?to=${dest.code}">Flight prices ${icon('arrow')}</a><a class="btn btn--outline btn--small" href="/hotels?dest=${dest.code}">Hotels</a>${pkgs.length ? `<a class="btn btn--outline btn--small" href="/holidays?dest=${dest.code}">${pkgs.length} package${pkgs.length > 1 ? 's' : ''}</a>` : ''}</div>
       </div>
     </section>`;

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2f45"/><stop offset="0.45" stop-color="#2b7c95"/><stop offset="0.72" stop-color="#e8a76d"/><stop offset="1" stop-color="#f6d3a1"/></linearGradient>
+  <linearGradient id="gsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b47c"/><stop offset="0.25" stop-color="#2f8fa3"/><stop offset="1" stop-color="#083344"/></linearGradient>
+  <filter id="g-goa"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer></filter>
+</defs>
+<rect width="800" height="1000" fill="url(#gsky)"/>
+<circle cx="580" cy="520" r="86" fill="#ffd9a0" opacity="0.9"/>
+<rect y="610" width="800" height="390" fill="url(#gsea)"/>
+<g stroke="#ffe1b4" stroke-width="2" opacity="0.35">
+  <path d="M120 700 Q 240 680 360 700 T 640 700"/><path d="M80 760 Q 220 735 360 760 T 690 760"/><path d="M160 830 Q 300 805 440 830 T 740 830"/>
+</g>
+<path d="M0 1000 L0 820 C 180 780 300 840 460 820 C 620 800 720 840 800 820 L800 1000 Z" fill="#e2c08b" opacity="0.55"/>
+<path d="M0 1000 L0 900 C 200 870 340 920 500 900 C 650 882 740 910 800 900 L800 1000 Z" fill="#082b38"/>
+<g>
+  <path d="M90 900 L90 700" stroke="#06222c" stroke-width="10"/>
+  <g fill="#06222c">
+    <path d="M90 700 C 40 690 10 710 -8 740 C 26 718 58 714 90 722 Z"/>
+    <path d="M90 700 C 140 688 172 708 192 738 C 156 716 122 712 90 722 Z"/>
+    <path d="M90 700 C 78 658 52 636 24 626 C 50 650 70 674 80 702 Z"/>
+    <path d="M90 700 C 102 658 128 636 156 626 C 130 650 110 674 100 702 Z"/>
+  </g>
+  <path d="M150 900 L330 870 L360 890 L180 920 Z" fill="#c0563d"/>
+  <path d="M210 875 L210 800 L250 800 L250 870 Z" fill="#e9d8b8"/>
+  <path d="M180 800 L280 800 L250 770 L210 770 Z" fill="#c0563d"/>
+</g>
+<g fill="#08242e" opacity="0.8">
+  <path d="M640 900 C 670 840 700 800 724 780 L734 784 C 712 824 692 870 682 910 Z"/>
+  <path d="M704 780 C 664 770 636 780 616 800 C 650 788 680 790 704 798 Z"/>
+  <path d="M704 780 C 744 770 772 780 792 800 C 758 788 728 790 704 798 Z"/>
+</g>
+<rect width="800" height="1000" filter="url(#g-goa)" opacity="0.55"/>
+</svg>

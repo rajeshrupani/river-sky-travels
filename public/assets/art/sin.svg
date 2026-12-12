@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="ssky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071f38"/><stop offset="0.5" stop-color="#164f78"/><stop offset="0.8" stop-color="#6fa9c4"/><stop offset="1" stop-color="#f0d9b5"/></linearGradient>
+  <linearGradient id="swater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa9c4"/><stop offset="0.4" stop-color="#1f4d6e"/><stop offset="1" stop-color="#061a2a"/></linearGradient>
+  <filter id="g-singapore"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer></filter>
+</defs>
+<rect width="800" height="1000" fill="url(#ssky)"/>
+<circle cx="160" cy="430" r="58" fill="#fff1d0" opacity="0.85"/>
+<g fill="#0a2238">
+  <rect x="60" y="520" width="44" height="180"/><rect x="112" y="480" width="28" height="220"/><rect x="150" y="540" width="50" height="160"/>
+  <rect x="210" y="470" width="26" height="230"/><rect x="248" y="530" width="46" height="170"/>
+  <path d="M330 700 L330 430 L342 430 L342 380 L354 380 L354 430 L366 430 L366 700 Z"/>
+  <path d="M390 700 L390 480 L440 480 L440 430 L470 430 L470 480 L500 480 L500 700 Z"/>
+  <rect x="520" y="520" width="36" height="180"/><rect x="566" y="490" width="26" height="210"/><rect x="602" y="540" width="48" height="160"/><rect x="660" y="500" width="30" height="200"/><rect x="700" y="550" width="52" height="150"/>
+</g>
+<g fill="#f2c46a" opacity="0.65">
+  <rect x="392" y="500" width="40" height="4"/><rect x="392" y="520" width="40" height="4"/><rect x="392" y="540" width="40" height="4"/>
+  <rect x="60" y="550" width="44" height="3"/><rect x="60" y="580" width="44" height="3"/>
+</g>
+<circle cx="600" cy="400" r="86" fill="none" stroke="#c7dce6" stroke-width="3" opacity="0.7"/>
+<circle cx="600" cy="400" r="4" fill="#c7dce6"/>
+<g stroke="#c7dce6" stroke-width="2" opacity="0.55">
+  <path d="M600 314 L600 486 M514 400 L686 400 M540 340 L660 460 M660 340 L540 460"/>
+</g>
+<rect y="700" width="800" height="300" fill="url(#swater)"/>
+<g fill="#f2c46a" opacity="0.18"><rect x="330" y="710" width="36" height="100"/><rect x="390" y="710" width="110" height="80"/><rect x="600" y="720" width="48" height="70"/></g>
+<g stroke="#9fc9da" stroke-width="2" opacity="0.3"><path d="M100 780 Q 260 760 420 780 T 760 780"/><path d="M60 850 Q 240 830 420 850 T 780 850"/></g>
+<g fill="#e8f2f2">
+  <path d="M640 760 L640 700 L720 700 L720 760 Z"/><path d="M630 700 L680 660 L730 700 Z"/>
+</g>
+<path d="M0 1000 L0 900 C 180 875 340 915 520 895 C 660 880 740 905 800 895 L800 1000 Z" fill="#041420"/>
+<rect width="800" height="1000" filter="url(#g-singapore)" opacity="0.55"/>
+</svg>

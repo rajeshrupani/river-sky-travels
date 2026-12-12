@@ -1,0 +1,17 @@
+{
+  "name": "river-sky-travels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "River & Sky Travels booking platform — flights, hotels, holidays, payments and partner accounting.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js",
+    "reset": "node scripts/reset.js",
+    "smoke": "node scripts/smoke.js"
+  }
+}

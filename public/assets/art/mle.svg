@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#062a3c"/><stop offset="0.45" stop-color="#1d7f9d"/><stop offset="0.75" stop-color="#8ed6d6"/><stop offset="1" stop-color="#f4e6c9"/></linearGradient>
+  <linearGradient id="msea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe0d9"/><stop offset="0.35" stop-color="#2ba7b5"/><stop offset="1" stop-color="#053b4c"/></linearGradient>
+  <filter id="g-maldives"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer></filter>
+</defs>
+<rect width="800" height="1000" fill="url(#msky)"/>
+<circle cx="180" cy="420" r="64" fill="#ffe8b8" opacity="0.9"/>
+<path d="M0 600 C 100 580 180 600 280 588 C 400 574 520 600 640 586 C 720 577 780 590 800 585 L800 640 L0 640 Z" fill="#e9f4e6" opacity="0.55"/>
+<rect y="610" width="800" height="390" fill="url(#msea)"/>
+<g stroke="#d9f4ef" stroke-width="2" opacity="0.3">
+  <path d="M60 700 Q 220 680 380 700 T 740 700"/><path d="M120 780 Q 280 758 440 780 T 780 780"/><path d="M40 860 Q 220 840 400 860 T 760 860"/>
+</g>
+<g fill="#f8f1df">
+  <path d="M120 780 L120 690 L260 690 L260 780 Z"/><path d="M112 690 L190 640 L268 690 Z"/>
+  <path d="M330 760 L330 680 L450 680 L450 760 Z"/><path d="M322 680 L390 638 L458 680 Z"/>
+  <path d="M530 790 L530 700 L670 700 L670 790 Z"/><path d="M522 700 L600 650 L678 700 Z"/>
+</g>
+<g fill="#0b3b44">
+  <rect x="140" y="710" width="24" height="60"/><rect x="200" y="710" width="24" height="60"/>
+  <rect x="350" y="700" width="22" height="62"/><rect x="404" y="700" width="22" height="62"/>
+  <rect x="550" y="718" width="24" height="60"/><rect x="620" y="718" width="24" height="60"/>
+  <rect x="100" y="780" width="200" height="10"/><rect x="310" y="760" width="160" height="10"/><rect x="520" y="790" width="180" height="10"/>
+</g>
+<g fill="#0a2e35" opacity="0.8">
+  <path d="M680 940 C 700 880 716 840 730 820 L738 824 C 724 860 712 900 706 940 Z"/>
+  <path d="M730 820 C 700 812 678 820 662 836 C 690 826 714 828 730 834 Z"/>
+  <path d="M730 820 C 760 812 782 820 798 836 C 770 826 746 828 730 834 Z"/>
+</g>
+<rect width="800" height="1000" filter="url(#g-maldives)" opacity="0.55"/>
+</svg>

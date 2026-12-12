@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="ksky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2239"/><stop offset="0.5" stop-color="#41678c"/><stop offset="0.8" stop-color="#c9d6dd"/><stop offset="1" stop-color="#f2e3cc"/></linearGradient>
+  <linearGradient id="kwater2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d6dd"/><stop offset="0.4" stop-color="#3f667f"/><stop offset="1" stop-color="#0b2239"/></linearGradient>
+  <filter id="g-kashmir"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer></filter>
+</defs>
+<rect width="800" height="1000" fill="url(#ksky2)"/>
+<circle cx="620" cy="420" r="64" fill="#fff6e2" opacity="0.85"/>
+<path d="M0 560 L90 380 L180 540 L280 330 L390 560 L480 400 L580 570 L690 390 L800 550 L800 1000 L0 1000 Z" fill="#5d7f99"/>
+<path d="M90 380 L120 440 L150 410 L180 540 L120 540 Z" fill="#e9eef1" opacity="0.9"/>
+<path d="M280 330 L330 430 L370 400 L390 560 L300 560 Z" fill="#eef2f4" opacity="0.9"/>
+<path d="M690 390 L720 450 L750 430 L800 550 L680 550 Z" fill="#e9eef1" opacity="0.85"/>
+<path d="M0 700 C 120 660 240 710 380 680 C 530 648 650 700 800 670 L800 1000 L0 1000 Z" fill="#17364a"/>
+<rect y="700" width="800" height="300" fill="url(#kwater2)" opacity="0.75"/>
+<g fill="#0a1f2d">
+  <path d="M240 840 L520 840 L560 880 L200 880 Z"/>
+  <path d="M300 840 L300 790 L470 790 L470 840 Z"/>
+  <path d="M320 790 L360 760 L420 760 L460 790 Z"/>
+  <rect x="380" y="800" width="24" height="30" fill="#c9d6dd"/>
+</g>
+<g fill="#0a1f2d">
+  <path d="M120 900 L120 800" stroke="#0a1f2d" stroke-width="6"/>
+  <path d="M120 810 C 90 800 70 810 58 828 C 80 818 102 820 120 826 Z"/>
+  <path d="M120 810 C 150 800 170 810 182 828 C 160 818 138 820 120 826 Z"/>
+</g>
+<rect width="800" height="1000" filter="url(#g-kashmir)" opacity="0.55"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="ksky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#113a35"/><stop offset="0.55" stop-color="#4f8f72"/><stop offset="1" stop-color="#f0d3a0"/></linearGradient>
+  <linearGradient id="kwater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b57d"/><stop offset="0.35" stop-color="#3d7d6a"/><stop offset="1" stop-color="#0a2f2a"/></linearGradient>
+  <filter id="g-kerala"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer></filter>
+</defs>
+<rect width="800" height="1000" fill="url(#ksky)"/>
+<circle cx="610" cy="430" r="70" fill="#ffe0a8" opacity="0.9"/>
+<path d="M0 560 C 90 500 180 540 270 500 C 360 460 450 520 540 490 C 640 456 720 500 800 470 L800 1000 L0 1000 Z" fill="#1f5343" opacity="0.8"/>
+<path d="M0 620 C 120 580 220 640 340 610 C 470 578 600 630 800 590 L800 1000 L0 1000 Z" fill="#123f35"/>
+<rect y="620" width="800" height="380" fill="url(#kwater)"/>
+<g fill="#f3e5c6" opacity="0.92">
+  <path d="M180 740 L560 740 L590 790 L150 790 Z"/>
+  <path d="M240 740 L240 660 L500 660 L500 740 Z"/>
+  <path d="M260 660 L300 620 L460 620 L500 660 Z"/>
+  <rect x="300" y="690" width="40" height="30" fill="#123f35"/><rect x="380" y="690" width="40" height="30" fill="#123f35"/>
+</g>
+<g fill="#0a2a24">
+  <path d="M60 800 C 90 740 120 700 144 680 L154 684 C 132 724 112 770 102 810 Z"/>
+  <path d="M124 680 C 84 670 56 680 36 700 C 70 688 100 690 124 698 Z"/>
+  <path d="M124 680 C 164 670 192 680 212 700 C 178 688 148 690 124 698 Z"/>
+  <path d="M124 680 C 114 640 94 620 70 610 C 92 630 108 654 116 680 Z"/>
+  <path d="M124 680 C 134 640 154 620 178 610 C 156 630 140 654 132 680 Z"/>
+</g>
+<g stroke="#f0d3a0" stroke-width="2" opacity="0.25"><path d="M150 860 L650 860"/><path d="M220 900 L580 900"/><path d="M280 940 L520 940"/></g>
+<path d="M0 1000 L0 910 C 160 890 300 930 440 910 C 580 890 700 920 800 900 L800 1000 Z" fill="#071f1b"/>
+<rect width="800" height="1000" filter="url(#g-kerala)" opacity="0.55"/>
+</svg>

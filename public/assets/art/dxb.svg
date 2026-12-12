@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a3c"/><stop offset="0.45" stop-color="#7c3f62"/><stop offset="0.72" stop-color="#d47a5c"/><stop offset="1" stop-color="#f2c185"/></linearGradient>
+  <linearGradient id="dwater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a63"/><stop offset="0.4" stop-color="#5a4364"/><stop offset="1" stop-color="#1a1a32"/></linearGradient>
+  <filter id="g-dubai"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer></filter>
+</defs>
+<rect width="800" height="1000" fill="url(#dsky)"/>
+<circle cx="580" cy="560" r="74" fill="#ffd8a3" opacity="0.95"/>
+<circle cx="580" cy="560" r="160" fill="#ffd8a3" opacity="0.12"/>
+<g fill="#2a2038" opacity="0.9">
+  <rect x="40" y="470" width="42" height="220"/><rect x="94" y="430" width="26" height="260"/><rect x="132" y="500" width="54" height="190"/>
+  <rect x="198" y="450" width="22" height="240"/><rect x="232" y="520" width="48" height="170"/><rect x="300" y="410" width="30" height="280"/>
+  <rect x="352" y="480" width="58" height="210"/><rect x="424" y="440" width="24" height="250"/><rect x="462" y="520" width="46" height="170"/>
+  <path d="M560 690 L560 330 L572 330 L572 240 L578 240 L578 170 L584 170 L584 240 L590 240 L590 330 L602 330 L602 690 Z"/>
+  <rect x="620" y="470" width="40" height="220"/><rect x="672" y="510" width="52" height="180"/><rect x="736" y="460" width="36" height="230"/>
+</g>
+<g fill="#ffd9a3" opacity="0.6">
+  <rect x="560" y="360" width="42" height="4"/><rect x="562" y="390" width="38" height="4"/><rect x="562" y="420" width="38" height="4"/><rect x="562" y="450" width="38" height="4"/>
+  <rect x="352" y="500" width="58" height="3"/><rect x="352" y="530" width="58" height="3"/><rect x="352" y="560" width="58" height="3"/>
+</g>
+<rect y="690" width="800" height="310" fill="url(#dwater)"/>
+<g fill="#ffd9a3" opacity="0.18">
+  <rect x="560" y="700" width="42" height="120"/><rect x="352" y="700" width="58" height="90"/>
+</g>
+<path d="M0 780 C 120 730 220 790 340 760 C 470 728 560 790 680 760 C 740 745 780 755 800 750 L800 1000 L0 1000 Z" fill="#2a1e33" opacity="0.55"/>
+<path d="M0 1000 L0 880 C 160 850 260 900 410 880 C 560 860 660 905 800 880 L800 1000 Z" fill="#160f22"/>
+<rect width="800" height="1000" filter="url(#g-dubai)" opacity="0.6"/>
+</svg>
